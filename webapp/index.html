@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abfrageliste</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div>
+          <p class="eyebrow">WebApp</p>
+          <h1>Abfrageliste</h1>
+          <p class="subtitle">
+            Sammle, priorisiere und verfolge deine Abfragen an einem Ort.
+          </p>
+        </div>
+        <button class="ghost" id="seed-demo" type="button">Demo-Daten laden</button>
+      </header>
+
+      <section class="card">
+        <h2>Neue Abfrage</h2>
+        <form id="query-form">
+          <div class="grid">
+            <label>
+              Titel
+              <input id="title" name="title" required placeholder="z. B. Kundenfeedback Q3" />
+            </label>
+            <label>
+              Kategorie
+              <input id="category" name="category" placeholder="z. B. Marketing" />
+            </label>
+            <label>
+              Priorität
+              <select id="priority" name="priority">
+                <option value="hoch">Hoch</option>
+                <option value="mittel" selected>Mittel</option>
+                <option value="niedrig">Niedrig</option>
+              </select>
+            </label>
+            <label>
+              Fällig bis
+              <input id="due" name="due" type="date" />
+            </label>
+          </div>
+          <label>
+            Kurzbeschreibung
+            <textarea id="notes" name="notes" rows="3" placeholder="Welche Daten werden benötigt? Wer liefert sie?"></textarea>
+          </label>
+          <div class="actions">
+            <button type="submit">Abfrage hinzufügen</button>
+            <button class="ghost" type="reset">Zurücksetzen</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="list-header">
+          <div>
+            <h2>Übersicht</h2>
+            <p class="muted" id="summary">0 offene Abfragen</p>
+          </div>
+          <div class="filters">
+            <label class="sr-only" for="search">Suche</label>
+            <input id="search" type="search" placeholder="Suche nach Titel oder Kategorie" />
+            <select id="status-filter">
+              <option value="alle" selected>Alle</option>
+              <option value="offen">Offen</option>
+              <option value="in-arbeit">In Arbeit</option>
+              <option value="erledigt">Erledigt</option>
+            </select>
+          </div>
+        </div>
+        <div id="query-list" class="query-list"></div>
+      </section>
+
+      <footer class="app__footer">
+        <p>Hinweis: Deine Liste wird lokal im Browser gespeichert.</p>
+      </footer>
+    </div>
+
+    <template id="query-template">
+      <article class="query">
+        <div class="query__main">
+          <div>
+            <p class="query__title"></p>
+            <p class="query__meta"></p>
+          </div>
+          <span class="badge"></span>
+        </div>
+        <p class="query__notes"></p>
+        <div class="query__actions">
+          <select class="status">
+            <option value="offen">Offen</option>
+            <option value="in-arbeit">In Arbeit</option>
+            <option value="erledigt">Erledigt</option>
+          </select>
+          <button class="ghost delete" type="button">Löschen</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
